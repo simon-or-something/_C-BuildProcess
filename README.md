@@ -9,11 +9,11 @@ This repository contains information on how C builds things, from the actual com
 
 _start: # _start is the entry point known to the linker
     xor %ebp, %ebp            # effectively RBP := 0, mark the end of stack frames
-                              # this is more efficient than zeroing rbp, because ebp is the bottom 32 bits which also clears the top 32 bits in 64 bit write mode
+                             # this is more efficient than zeroing rbp, because ebp is the bottom 32 bits which also clears the top 32 bits in 64 bit write mode
     mov (%rsp), %edi          # get argc from the stack (implicitly zero-extended to 64-bit)
-                               # argc is on the stack pointed to by the stack pointer
+                              # argc is on the stack pointed to by the stack pointer
     lea 8(%rsp), %rsi         # take the address of argv from the stack
-                               # args are padded by 8 bytes
+                              # args are padded by 8 bytes
     lea 16(%rsp,%rdi,8), %rdx # take the address of envp from the stack
     xor %eax, %eax            # per ABI and compatibility with icc
     call main                 # %edi, %rsi, %rdx are the three args (of which first two are C standard) to main
